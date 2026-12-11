@@ -279,11 +279,18 @@ export default function QuestionBank() {
         )}
         <p className="bank-count" role="status">
           {result
-            ? result.total
+            ? result.items.length
               ? `${params.offset + 1}–${params.offset + result.items.length} of ${result.total.toLocaleString()} company and time-window entries`
-              : 'No questions match these filters.'
+              : result.total > 0
+                ? 'This page is beyond the last matching question.'
+                : 'No questions match these filters.'
             : !error && 'Loading questions…'}
         </p>
+        {result && !result.items.length && params.offset > 0 && result.total > 0 && (
+          <button className="btn btn--secondary" onClick={() => change('offset', 0)}>
+            Return to first page
+          </button>
+        )}
         {result?.items.length > 0 && (
           <div
             className="bank-table-scroll"
