@@ -210,7 +210,7 @@ export default function QuestionBank() {
             <input
               aria-label="Search questions"
               type="search"
-              placeholder="Search question titles…"
+              placeholder="Search by title or #ID…"
               maxLength={180}
               value={params.search}
               onChange={(e) => change('search', e.target.value)}

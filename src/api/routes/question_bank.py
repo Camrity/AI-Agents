@@ -1,5 +1,6 @@
 """Search the imported LeetCode company collection."""
 
+import re
 from typing import Literal
 
 from fastapi import APIRouter, Query
@@ -55,9 +56,13 @@ def search(
         entries = entries.filter(CompanyQuestion.period == period)
     if difficulty:
         entries = entries.filter(InterviewQuestion.difficulty == difficulty)
-    if search.strip():
+    term = search.strip()
+    question_number = re.fullmatch(r"#([0-9]{1,10})", term)
+    if question_number:
+        entries = entries.filter(InterviewQuestion.id == int(question_number[1]))
+    elif term:
         entries = entries.filter(
-            InterviewQuestion.title.icontains(search.strip(), autoescape=True)
+            InterviewQuestion.title.icontains(term, autoescape=True)
         )
     rows = (
         entries.order_by(
