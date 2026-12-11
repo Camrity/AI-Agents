@@ -1,0 +1,87 @@
+# ============================================================
+# Camrity - Python Dependencies
+# ============================================================
+# Install with: pip install -r requirements.txt
+# Always use a virtual environment:
+#   python -m venv venv && source venv/bin/activate
+# ============================================================
+
+# --- Agent Orchestration ---
+langgraph>=0.1.0
+langchain>=0.2.0
+langchain-openai>=0.1.0
+langchain-anthropic>=0.1.0
+langchain-groq>=0.1.0
+langchain-google-genai>=1.0.0
+
+# --- LLM Providers (pick one - see .env.example) ---
+# Paid: OpenAI and Anthropic
+openai>=1.30.0
+anthropic>=0.28.0
+# Free: Groq (recommended for students) and Google Gemini
+groq>=0.9.0
+google-generativeai>=0.7.0
+# Free local: Ollama needs no package - install from https://ollama.com
+
+# --- Web Scraping ---
+playwright>=1.44.0
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=5.2.0
+
+# --- Vector Store & Embeddings ---
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+numpy>=1.24.0
+
+# --- Backend API ---
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic[email]>=2.7.0
+pydantic-settings>=2.2.0
+python-multipart>=0.0.9
+
+# --- Database ---
+sqlalchemy>=2.0.30
+asyncpg>=0.29.0
+alembic>=1.13.0
+psycopg2-binary>=2.9.9
+
+# --- Resume Generation ---
+reportlab>=4.2.0
+jinja2>=3.1.0
+# LaTeX (XeLaTeX) must be installed separately on your OS
+
+# --- Email ---
+sendgrid>=6.11.0
+resend>=2.3.0
+
+# --- Web Search ---
+tavily-python>=0.3.3
+
+# --- File Handling ---
+python-dotenv>=1.0.1
+boto3>=1.34.0           # for S3 storage (optional)
+pypdf>=4.0.0            # pure-Python PDF text extraction (no system deps needed)
+
+# --- Utilities ---
+tenacity>=8.3.0         # retry logic
+httpx>=0.27.0
+python-jose>=3.3.0      # JWT tokens
+passlib[bcrypt]>=1.7.4  # password hashing
+
+# --- Testing ---
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0           # for TestClient
+
+# --- Dev Tools ---
+black>=24.4.0
+ruff>=0.4.0
+
+# User-consented Google Workspace agent (desktop OAuth and authenticated HTTP)
+google-auth>=2.29.0
+google-auth-oauthlib>=1.2.0
+
+# Encrypt web OAuth grants and bind browser sign-in state
+cryptography>=42.0
