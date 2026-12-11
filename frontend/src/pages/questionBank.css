@@ -1,0 +1,409 @@
+.question-bank {
+  --gold: #ffc589;
+  --stroke: #383635;
+  min-width: 0;
+  display: grid;
+  gap: 24px;
+}
+.bank-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3.3vw, 44px);
+  border: 1px solid #584233;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 80% -80%, #8b5031 0, transparent 70%),
+    linear-gradient(110deg, #28221e, #27211f 60%, #332820);
+}
+.bank-hero h1 {
+  font-size: clamp(32px, 4.2vw, 62px);
+  line-height: 1.03;
+  font-weight: 600;
+  letter-spacing: -0.065em;
+}
+.bank-hero p {
+  margin-top: 12px;
+  color: #d9cbbf;
+}
+.bank-hero dl {
+  display: flex;
+  flex: none;
+  gap: clamp(16px, 2vw, 32px);
+}
+.bank-hero dt,
+.bank-count,
+.bank-company small {
+  color: #bcb6ae;
+  font-size: 12px;
+}
+.bank-hero dd {
+  font-size: clamp(26px, 2.6vw, 39px);
+  line-height: 1.1;
+  color: var(--gold);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+.bank-section-head,
+.bank-pagination,
+.bank-directory-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.bank-section-head h2 {
+  font-size: 21px;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.bank-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #474542;
+  border-radius: 7px;
+  padding: 8px 11px;
+  background: #151616;
+  color: #b8b5b0;
+}
+.bank-search:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.bank-search input {
+  color: #f4f1ec;
+  width: 100%;
+  background: transparent;
+  min-width: 0;
+  outline: none;
+}
+.bank-company-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.bank-company {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #202120, #1a1b1b);
+  min-width: 0;
+}
+.bank-company strong,
+.bank-company small,
+.bank-frequency,
+.bank-library td small {
+  display: block;
+}
+.bank-company strong {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.bank-company:hover,
+.bank-company[aria-pressed='true'] {
+  border-color: #b98358;
+  background: #30271f;
+}
+.bank-logo {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #fff;
+  border-radius: 9px;
+  background-color: #fff;
+  background-origin: padding-box;
+  background-clip: padding-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-weight: 700;
+  color: #293838;
+}
+.bank-directory-actions {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.bank-directory-actions button,
+.bank-source,
+.bank-chips button {
+  font-size: 12px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.bank-library {
+  padding: clamp(15px, 2vw, 25px);
+  background: #1a1b1b;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  min-width: 0;
+}
+.bank-tools {
+  margin: 18px 0 12px;
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) repeat(2, minmax(135px, 0.45fr));
+  gap: 10px;
+  align-items: end;
+}
+.bank-tools label:not(.bank-search) {
+  display: grid;
+  gap: 3px;
+  color: #bcb6ae;
+  font-size: 12px;
+}
+.bank-tools select {
+  min-height: 37px;
+  background: #151616;
+  border: 1px solid #474542;
+  border-radius: 7px;
+  color: #ecebe8;
+  font-size: 13px;
+  padding: 6px;
+}
+.bank-difficulties,
+.bank-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bank-difficulties button,
+.bank-pagination button,
+.bank-chips button {
+  border: 1px solid #41413f;
+  border-radius: 6px;
+  padding: 5px 11px;
+  color: #d8d6d1;
+  font-size: 13px;
+}
+.bank-difficulties button[aria-pressed='true'] {
+  background: #493325;
+  color: #ffce9b;
+  border-color: #987151;
+}
+.bank-chips {
+  margin-top: 10px;
+}
+.bank-chips button {
+  color: var(--gold);
+  padding: 2px 8px;
+}
+.bank-count {
+  margin: 17px 0 8px;
+}
+.bank-table-scroll {
+  overflow-x: auto;
+}
+.bank-library table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.bank-library th,
+.bank-library td {
+  padding: 10px 9px;
+  text-align: left;
+  border-bottom: 1px solid #343535;
+}
+.bank-library th {
+  color: #b7b4b0;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #202222;
+}
+.bank-library td:first-child {
+  min-width: 175px;
+}
+.bank-library tr:hover td {
+  background: #202120;
+}
+.bank-library td a {
+  font-size: 14px;
+  font-weight: 550;
+  color: #f3f0eb;
+  text-decoration: none;
+}
+.bank-library td a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.bank-library td a span,
+.bank-library td small {
+  color: #aaa59d;
+  font-size: 11px;
+}
+.bank-company-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bank-company-inline .bank-logo {
+  height: 24px;
+  width: 24px;
+  border-width: 2px;
+  border-radius: 5px;
+}
+.bank-level {
+  font-size: 12px;
+  display: inline-flex;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.bank-level.easy {
+  background: #21372b;
+  color: #a1d9b4;
+}
+.bank-level.medium {
+  background: #3d3321;
+  color: #f1cd85;
+}
+.bank-level.hard {
+  background: #3f292c;
+  color: #f6acb4;
+}
+.bank-frequency i {
+  display: block;
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 4px;
+  background: linear-gradient(90deg, #cb9e76 var(--freq), #45413e var(--freq));
+}
+.bank-pagination {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.bank-pagination button:disabled {
+  opacity: 0.4;
+}
+@media (max-width: 950px) {
+  .bank-hero {
+    align-items: start;
+    flex-direction: column;
+  }
+  .bank-company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .bank-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bank-tools .bank-search {
+    grid-column: 1/-1;
+  }
+  .bank-section-head {
+    flex-wrap: wrap;
+  }
+  .bank-hero {
+    gap: 15px;
+  }
+  .bank-company {
+    padding: 9px;
+    gap: 8px;
+  }
+  .bank-company strong {
+    font-size: 13px;
+  }
+  .bank-company .bank-logo {
+    width: 30px;
+    height: 30px;
+  }
+  .bank-picker .bank-search {
+    max-width: 100%;
+    flex: 1 1 135px;
+  }
+  .bank-library td {
+    white-space: nowrap;
+  }
+}
+.bank-download {
+  display: inline-flex;
+  margin-top: 15px;
+  padding: 6px 12px;
+  border: 1px solid #997657;
+  border-radius: 6px;
+  color: #ffce9b;
+  font-size: 13px;
+  text-decoration: none;
+}
+.bank-download:hover {
+  background: #493325;
+}
+@media (max-width: 620px) {
+  .bank-library table,
+  .bank-library tbody {
+    display: block;
+    width: 100%;
+  }
+  .bank-library thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bank-library tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 13px 0;
+    border-top: 1px solid var(--stroke);
+  }
+  .bank-library td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+  .bank-library td:first-child {
+    min-width: 0;
+    grid-column: 1/-1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bank-library td:first-child small {
+    flex: none;
+  }
+  .bank-library td:nth-child(2) {
+    grid-row: 2;
+  }
+  .bank-library td:nth-child(4) {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .bank-library td:nth-child(3) {
+    grid-column: 1/-1;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .bank-library td:nth-child(5),
+  .bank-library td:nth-child(6) {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .bank-library td:nth-child(5)::before {
+    content: 'Acceptance ';
+    color: var(--quiet);
+  }
+  .bank-library td:nth-child(6)::before {
+    content: 'Frequency ';
+    color: var(--quiet);
+  }
+  .bank-frequency {
+    display: inline;
+  }
+  .bank-frequency i {
+    display: none;
+  }
+}
