@@ -1,0 +1,8 @@
+{
+  "jobs": [
+    {"job_id": 1, "company_name": "Example Studio", "role_title": "Platform Intern", "skill_gaps": ["Docker", "SQL"]},
+    {"job_id": 2, "company_name": "Example Lab", "role_title": "Data Engineer", "skill_gaps": ["SQL"]},
+    {"job_id": 3, "company_name": "Example Works", "role_title": "Backend Engineer", "skill_gaps": ["Docker"]},
+    {"job_id": 4, "company_name": "Example Studio", "role_title": "Python Intern", "skill_gaps": []}
+  ]
+}
