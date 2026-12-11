@@ -71,7 +71,19 @@ def upsert(db, model, rows, fields):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
-    questions, entries = read_collection(parser.parse_args().checkout)
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate the CSVs and report counts without writing to the database.",
+    )
+    args = parser.parse_args()
+    questions, entries = read_collection(args.checkout)
+    if args.dry_run:
+        companies = {entry["company"] for entry in entries}
+        print(
+            f"Questions: {len(questions):,} | Companies: {len(companies):,} | Company/window entries: {len(entries):,}"
+        )
+        return
     with SessionLocal.begin() as db:
         upsert(db, InterviewQuestion, questions, ["title", "slug", "difficulty"])
         upsert(db, CompanyQuestion, entries, ["acceptance", "frequency"])
